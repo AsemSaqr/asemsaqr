@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asem Saqr | Portfolio - عاصم صقر</title>
+    <!-- خطوط جوجل: كايرو للعربي، وبوبينز للإنجليزي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* إعدادات الألوان (كحلي، أسود، أزرق، ذهبي) */
+        :root {
+            --navy-color: #0a192f;
+            --black-color: #111111;
+            --blue-color: #2563eb;
+            --gold-color: #ffc400d2;
+            
+            --bg-color: #ffffff;
+            --section-bg: #f8f9fa;
+            --text-color: var(--black-color);
+            --light-text: #555555;
+            --card-bg: #ffffff;
+            --border-color: #eeeeee;
+            
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease-in-out;
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Poppins', sans-serif;
+        }
+
+        /* الوضع الليلي */
+        [data-theme="dark"] {
+            --navy-color: #112240;
+            --black-color: #000000;
+            --blue-color: #3b82f6;
+            --gold-color: #ffc400d2;
+            
+            --bg-color: var(--black-color);
+            --section-bg: #0a0a0a;
+            --text-color: #f5f5f5;
+            --light-text: #aaaaaa;
+            --card-bg: var(--navy-color);
+            --border-color: #333333;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        [lang="ar"] body { font-family: var(--font-ar); }
+        [lang="en"] body { font-family: var(--font-en); }
+        
+        [lang="ar"] .en { display: none !important; }
+        [lang="en"] .ar { display: none !important; }
+
+        html { scroll-behavior: smooth; }
+
+        /* شريط التنقل */
+        header {
+            background-color: var(--card-bg);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-bottom: 3px solid var(--gold-color);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--navy-color);
+            text-decoration: none;
+        }
+        
+        [data-theme="dark"] .logo { color: white; }
+        .logo span { color: var(--gold-color); }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--blue-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after { width: 100%; }
+        nav ul li a:hover { color: var(--blue-color); }
+
+        /* أزرار التحكم (لغة و وضع ليلي) */
+        .controls { display: flex; gap: 15px; align-items: center; }
+
+        .btn-icon {
+            background: none;
+            border: 2px solid var(--gold-color);
+            font-size: 1.2rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-icon:hover {
+            background-color: var(--gold-color);
+            color: var(--navy-color);
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        /* القسم الرئيسي (Hero) */
+        .hero {
+            padding: 160px 5% 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-color) 0%, var(--section-bg) 100%);
+        }
+
+        .hero-content {
+            flex: 1;
+            padding: 0 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--navy-color);
+            margin-bottom: 10px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        [data-theme="dark"] .hero-content h1 { color: #ffffff; }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            color: var(--blue-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            max-width: 650px;
+            font-weight: 600;
+        }
+
+        /* تنسيق الأزرار */
+        .buttons-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-navy { background-color: var(--navy-color); border-color: var(--navy-color); }
+        .btn-blue { background-color: var(--blue-color); border-color: var(--blue-color); }
+        .btn-gold { background-color: var(--gold-color); border-color: var(--gold-color); color: var(--navy-color); }
+
+        .btn:hover { background-color: transparent; transform: translateY(-5px); }
+        .btn-navy:hover { color: var(--navy-color); }
+        [data-theme="dark"] .btn-navy:hover { color: white; border-color: white; }
+        .btn-blue:hover { color: var(--blue-color); }
+        .btn-gold:hover { color: var(--gold-color); }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            animation: slideIn 1s ease-in-out;
+        }
+
+        .hero-image img {
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--gold-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .hero-image img:hover { transform: scale(1.03) rotate(2deg); border-color: var(--blue-color); }
+
+        /* قسم الأرقام */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background-color: var(--navy-color);
+            padding: 60px 5%;
+            color: white;
+            border-top: 4px solid var(--blue-color);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+            transition: var(--transition);
+        }
+
+        .stat-item:hover { transform: translateY(-10px); }
+        .stat-item i { font-size: 2.8rem; color: var(--gold-color); margin-bottom: 15px; }
+        .stat-item h3 { font-size: 2.5rem; margin-bottom: 5px; color: white; }
+        .stat-item p { font-size: 1.2rem; font-weight: 700; color: #cbd5e1; }
+
+        /* الأقسام المشتركة */
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--navy-color);
+            margin: 80px 0 50px;
+            font-weight: 900;
+        }
+        
+        [data-theme="dark"] .section-title { color: var(--gold-color); }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 6px;
+            background-color: var(--blue-color);
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        /* الخبرات */
+        .timeline { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+        .timeline-item {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-right: 6px solid var(--blue-color);
+            transition: var(--transition);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        [lang="en"] .timeline-item { border-right: none; border-left: 6px solid var(--blue-color); }
+        .timeline-item:hover { transform: translateY(-5px); border-color: var(--gold-color); }
+        .timeline-item h3 { color: var(--blue-color); margin-bottom: 8px; font-size: 1.6rem; font-weight: 800; }
+        .timeline-item h4 { color: var(--light-text); margin-bottom: 15px; font-weight: 700; }
+        .timeline-item ul { padding: 0 20px; list-style-type: square; color: var(--text-color); font-weight: 600; line-height: 1.8; }
+        .timeline-item ul li { margin-bottom: 10px; }
+
+        /* المهارات */
+        .skills-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 0 5% 60px; }
+        .skill-tag {
+            background-color: var(--card-bg);
+            color: var(--navy-color);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 800;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--blue-color);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        
+        [data-theme="dark"] .skill-tag { color: white; border-color: var(--gold-color); }
+        .skill-tag:hover { background-color: var(--blue-color); color: white; border-color: var(--blue-color); transform: translateY(-5px) scale(1.05); }
+        [data-theme="dark"] .skill-tag:hover { background-color: var(--gold-color); color: var(--navy-color); }
+
+        /* التعليم واللغات */
+        .edu-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .edu-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-top: 6px solid var(--gold-color);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .edu-card:hover { transform: translateY(-5px); }
+        .edu-card i { font-size: 3rem; color: var(--blue-color); margin-bottom: 15px; }
+        .edu-card h3 { color: var(--navy-color); margin-bottom: 10px; font-size: 1.5rem; }
+        [data-theme="dark"] .edu-card h3 { color: var(--gold-color); }
+        .edu-card p { color: var(--text-color); font-weight: 600; font-size: 1.1rem; margin-bottom: 5px;}
+
+        /* أزرار التواصل العائمة */
+        .floating-social { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 999; }
+        [lang="en"] .floating-social { right: auto; left: 30px; }
+
+        .float-btn {
+            width: 55px; height: 55px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            color: white; text-decoration: none; font-size: 1.8rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: var(--transition); position: relative;
+        }
+        .float-btn:hover { transform: scale(1.15) translateY(-5px); }
+        
+        .whatsapp { background-color: #25D366; }
+        .telegram { background-color: #0088cc; }
+        .linkedin { background-color: #0077b5; }
+        .email { background-color: #ea4335; }
+        .facebook { background-color: #1877f2;}
+
+        /* تلميح الزر العائم */
+        .float-btn::before {
+            content: attr(data-tooltip); position: absolute; right: 100%; margin-right: 15px; background: var(--navy-color);
+            color: white; padding: 6px 12px; border-radius: 5px; font-size: 1rem; font-weight: bold; opacity: 0; pointer-events: none;
+            transition: 0.3s; white-space: nowrap; box-shadow: var(--shadow); border: 1px solid var(--gold-color);
+        }
+        [lang="en"] .float-btn::before { right: auto; left: 100%; margin-right: 0; margin-left: 15px; }
+        .float-btn:hover::before { opacity: 1; }
+
+        /* الفوتر */
+        footer { background-color: var(--black-color); color: var(--gold-color); text-align: center; padding: 30px; margin-top: 50px; font-weight: bold; font-size: 1.1rem; border-top: 3px solid var(--blue-color); }
+
+        /* الموبايل */
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 140px; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .hero-content { padding: 0; margin-bottom: 40px; }
+            .buttons-group { justify-content: center; }
+            .hero-image img { width: 300px; height: 300px; }
+            nav ul { display: none; }
+            .floating-social { flex-direction: row; bottom: 10px; right: 50%; transform: translateX(50%); width: max-content; }
+            [lang="en"] .floating-social { left: 50%; transform: translateX(-50%); }
+            .float-btn::before { display: none; }
+            .float-btn { width: 45px; height: 45px; font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <header>
+        <a href="#" class="logo">
+            <span class="ar">عاصم</span><span class="en">Asem</span>
+            <span style="color: var(--text-color);" class="ar">صقر</span><span style="color: var(--text-color);" class="en">Saqr</span>
+        </a>
+        
+        <div class="controls">
+            <button class="btn-icon" id="themeToggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn-icon" id="langToggle" title="تغيير اللغة">
+                <i class="fas fa-language"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="ar">عاصم سعيد صقر</h1>
+            <h1 class="en">Asem Said Saqr</h1>
+            
+            <h2 class="ar">مراجع داخلي | محاسب مالي أول</h2>
+            <h2 class="en">Internal Auditor | Senior Accountant</h2>
+            
+            <p class="ar">مراجع داخلي ومحاسب مالي أول موجه بالنتائج بخبرة تزيد عن 6 سنوات في قطاعات التصنيع، التجارة والمقاولات. متميز في إعداد التقارير المالية، الإغلاق الشهري والسنوي، إدارة دفتر الأستاذ العام، حسابات الدائنين والمدينين، مراقبة التكاليف، إعداد الموازنات، الامتثال الضريبي (ضريبة القيمة المضافة)، إعداد القوائم المالية، المطابقات البنكية، والتقارير الإدارية. متمكن من تعزيز الرقابة الداخلية، تحسين دقة التقارير، ودعم اتخاذ القرار التنفيذي وقيادة فرق المحاسبة.</p>
+            
+            <p class="en">Results-driven Internal Auditor and Senior Accountant with more than 6 years of experience across manufacturing, trading, and construction sectors. Expertise in financial reporting, month-end and year-end closing, general ledger management, accounts payable and receivable, cost control, budgeting, tax compliance, VAT, financial statement preparation, bank reconciliation, and management reporting. Proven ability to strengthen internal controls, improve reporting accuracy, support executive decision-making, and lead accounting teams.</p>
+            
+            <!-- أزرار الـ CV والتواصل -->
+            <div class="buttons-group">
+                <a href="https://drive.google.com/file/d/1K8_l9vguWlY32u877dIjT8d3nxDH4Bsn/view?usp=drive_link" target="_blank" class="btn btn-navy">
+                    <i class="fas fa-file-pdf"></i> <span class="ar">CV (عربي)</span><span class="en">Arabic CV</span>
+                </a>
+                
+                <a href="https://drive.google.com/file/d/1xwIHEN-C3_qpv_co5w7sjzEhFvFQRUqs/view?usp=drive_link" target="_blank" class="btn btn-blue">
+                    <i class="fas fa-file-pdf"></i> <span class="ar">CV (إنجليزي)</span><span class="en">English CV</span>
+                </a>
+                
+                <a href="https://wa.me/201015900393" target="_blank" class="btn btn-gold">
+                    <i class="fab fa-whatsapp"></i> <span class="ar">وظفني الآن</span><span class="en">Hire Me</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="asem.jpg" alt="Asem Saqr Profile Picture">
+        </div>
+    </section>
+
+    <!-- قسم الأرقام -->
+    <section class="stats">
+        <div class="stat-item">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>+6</h3>
+            <p class="ar">سنوات خبرة مهنية</p>
+            <p class="en">Years of Experience</p>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-money-bill-wave"></i>
+            <h3 class="ar">1 مليار ج.م</h3>
+            <h3 class="en">1 Billion EGP</h3>
+            <p class="ar">حجم تعاملات سنوية مُدارة</p>
+            <p class="en">Managed Annual Turnover</p>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-users"></i>
+            <h3>+500</h3>
+            <p class="ar">عميل ومورد تم إدارتهم</p>
+            <p class="en">Managed Clients & Suppliers</p>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-industry"></i>
+            <h3>3</h3>
+            <p class="ar">قطاعات (تصنيع، تجارة، مقاولات)</p>
+            <p class="en">Sectors (Manufacturing, Trade, Construction)</p>
+        </div>
+    </section>
+
+    <!-- قسم الخبرات العملية -->
+    <section id="experience" style="background-color: var(--section-bg); padding: 50px 0;">
+        <h2 class="section-title"><span class="ar">الخبرة المهنية</span><span class="en">Professional Experience</span></h2>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <h3 class="ar">محاسب مالي أول ومراجع داخلي</h3>
+                <h3 class="en">Senior Accountant & Internal Auditor</h3>
+                
+                <h4 class="ar">شركة الإخلاص لسبك المعادن | أكتوبر 2024 - الحالي</h4>
+                <h4 class="en">El Ekhlas Foundry | Oct 2024 - Present</h4>
+                <ul>
+                    <li class="ar"><strong>إنجاز رئيسي:</strong> إدارة العمليات المالية وحسابات الأستاذ لشركة تتعامل مع أكثر من 500 عميل ومورد، مع الإشراف بنجاح على حجم تعاملات سنوية يقارب المليار جنيه مصري.</li>
+                    <li class="en"><strong>Key Achievement:</strong> Managed financial operations and ledgers for a business engaging with over 500 clients and suppliers, overseeing an annual transaction volume of approximately 1 billion EGP.</li>
+                    
+                    <li class="ar">مراجعة حسابات العملاء والموردين ومطابقة الأرصدة مع السجلات الداخلية.</li>
+                    <li class="en">Audit customer and supplier accounts and reconcile balances with internal records.</li>
+                    
+                    <li class="ar">مراجعة وتسجيل الشيكات الواردة والصادرة، المعاملات النقدية، والأنشطة البنكية.</li>
+                    <li class="en">Review and record incoming and outgoing checks, cash transactions, and bank activities.</li>
+                    
+                    <li class="ar">إعداد تقارير الإغلاق الشهرية، الربع سنوية، والسنوية.</li>
+                    <li class="en">Prepare monthly, quarterly, and annual closing reports.</li>
+                    
+                    <li class="ar">إجراء التسويات البنكية ومراقبة أنشطة التدفقات النقدية.</li>
+                    <li class="en">Perform bank reconciliations and monitor cash flow activities.</li>
+                    
+                    <li class="ar">دعم إعداد القوائم المالية والتقارير الإدارية.</li>
+                    <li class="en">Support financial statement preparation and management reporting.</li>
+                    
+                    <li class="ar">استخدام أنظمة Odoo ERP و Microsoft Dynamics لضمان دقة السجلات والتقارير المالية.</li>
+                    <li class="en">Utilize Odoo ERP and Microsoft Dynamics to ensure accurate financial records and reporting.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3 class="ar">محاسب أول</h3>
+                <h3 class="en">Senior Accountant</h3>
+                
+                <h4 class="ar">مجموعة آفاق العالمية | يناير 2023 - أكتوبر 2024</h4>
+                <h4 class="en">Afaq World Group | Jan 2023 - Oct 2024</h4>
+                <ul>
+                    <li class="ar">توجيه وإدارة فريق مكون من <strong>6 محاسبي فروع</strong> لضمان دقة إدخال البيانات والحفاظ على سلامتها بصرامة داخل نظام ERP.</li>
+                    <li class="en">Directed a team of <strong>6 branch accountants</strong>, ensuring precise data entry and maintaining strict data integrity within the ERP system.</li>
+                    
+                    <li class="ar">تنفيذ الدورة المحاسبية الكاملة، وإعداد قيود اليومية المنتظمة لحسابات الموردين (AP)، والعملاء (AR)، والمبيعات والمصروفات التشغيلية.</li>
+                    <li class="en">Executed full-cycle accounting processes, preparing regular journal entries for Accounts Payable (AP), Accounts Receivable (AR), sales, and operational expenses.</li>
+                    
+                    <li class="ar">إدارة حسابات العملاء (AR) وإجراء تسويات دورية لكشوف الحسابات مع تتبع وتسوية الأرصدة المعلقة بفعالية ودقة.</li>
+                    <li class="en">Managed Accounts Receivable (AR) and conducted periodic reconciliations for customer statements, effectively tracking and resolving outstanding balances.</li>
+                    
+                    <li class="ar">إعداد وتقديم تقارير مالية وتحليلات شاملة للإدارة العليا، لتوفير بيانات دقيقة تدعم اتخاذ القرارات الاستراتيجية.</li>
+                    <li class="en">Developed and presented comprehensive financial reports to senior management, providing accurate data to support strategic decision-making.</li>
+                    
+                    <li class="ar">المساعدة في إتمام إجراءات الإغلاق المالي الشهري والسنوي.</li>
+                    <li class="en">Assisted in month-end and year-end closing procedures.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <h3 class="ar">محاسب</h3>
+                <h3 class="en">Accountant</h3>
+                
+                <h4 class="ar">شركة الغافر للمقاولات | أكتوبر 2020 - ديسمبر 2022</h4>
+                <h4 class="en">Al-Ghafer Contracting Company | Oct 2020 - Dec 2022</h4>
+                <ul>
+                    <li class="ar">إدارة تتبع تكاليف المشاريع ومراقبة الميزانيات.</li>
+                    <li class="en">Managed project cost tracking and budget monitoring.</li>
+                    
+                    <li class="ar">معالجة فواتير مقاولي الباطن، مستقطعات الاحتجاز، ومستخلصات الإنجاز.</li>
+                    <li class="en">Processed subcontractor invoices, retention payments, and progress billings.</li>
+                    
+                    <li class="ar">ضمان الامتثال للوائح الضريبية وقوانين العمل.</li>
+                    <li class="en">Ensured compliance with tax and labor regulations.</li>
+                    
+                    <li class="ar">مطابقة العهد النقدية ومصروفات المشاريع.</li>
+                    <li class="en">Reconciled petty cash and project expenses.</li>
+                    
+                    <li class="ar">إعداد التقارير المالية الشهرية ودعم مديري المشاريع بالتحديثات المالية.</li>
+                    <li class="en">Prepared monthly financial reports and supported project managers with financial updates.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- قسم المهارات -->
+    <section id="skills" style="background-color: var(--bg-color); padding: 50px 0;">
+        <h2 class="section-title"><span class="ar">المهارات الأساسية</span><span class="en">Core Skills</span></h2>
+        <div class="skills-container">
+            <div class="skill-tag"><i class="fas fa-server"></i> Odoo ERP</div>
+            <div class="skill-tag"><i class="fab fa-microsoft"></i> Microsoft Dynamics ERP</div>
+            <div class="skill-tag"><i class="fas fa-file-excel"></i> Adv. Excel (Pivot, XLOOKUP, VLOOKUP)</div>
+            <div class="skill-tag"><i class="fas fa-chart-line"></i> <span class="ar">التقارير والقوائم المالية</span><span class="en">Financial Reporting & Statements</span></div>
+            <div class="skill-tag"><i class="fas fa-book"></i> <span class="ar">دفتر الأستاذ العام</span><span class="en">General Ledger Accounting</span></div>
+            <div class="skill-tag"><i class="fas fa-exchange-alt"></i> <span class="ar">حسابات (AP) و (AR)</span><span class="en">Accounts Payable (AP) & (AR)</span></div>
+            <div class="skill-tag"><i class="fas fa-calendar-check"></i> <span class="ar">الإغلاق الشهري والسنوي</span><span class="en">Month-End/Year-End Closing</span></div>
+            <div class="skill-tag"><i class="fas fa-university"></i> <span class="ar">التسويات البنكية</span><span class="en">Bank Reconciliation</span></div>
+            <div class="skill-tag"><i class="fas fa-coins"></i> <span class="ar">مراقبة التكاليف والموازنات</span><span class="en">Cost Control & Budgeting</span></div>
+            <div class="skill-tag"><i class="fas fa-file-invoice-dollar"></i> <span class="ar">الامتثال الضريبي وضريبة القيمة المضافة</span><span class="en">VAT & Tax Compliance</span></div>
+            <div class="skill-tag"><i class="fas fa-shield-alt"></i> <span class="ar">هيئة الزكاة والضريبة (ZATCA)</span><span class="en">ZATCA Compliance</span></div>
+            <div class="skill-tag"><i class="fas fa-lock"></i> <span class="ar">الرقابة الداخلية</span><span class="en">Internal Controls</span></div>
+            <div class="skill-tag"><i class="fas fa-chart-pie"></i> <span class="ar">التحليل المالي</span><span class="en">Financial Analysis</span></div>
+            <div class="skill-tag"><i class="fas fa-users-cog"></i> <span class="ar">قيادة فريق العمل</span><span class="en">Team Leadership</span></div>
+        </div>
+    </section>
+
+    <!-- قسم التعليم واللغات -->
+    <section id="education" style="background-color: var(--section-bg); padding: 50px 0;">
+        <h2 class="section-title"><span class="ar">التعليم واللغات</span><span class="en">Education & Languages</span></h2>
+        <div class="edu-section">
+            <div class="edu-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3 class="ar">التعليم</h3>
+                <h3 class="en">Education</h3>
+                <p class="ar">بكالوريوس التجارة - شعبة محاسبة</p>
+                <p class="en">Bachelor's Degree in Accounting</p>
+                <p class="ar" style="color: var(--light-text); font-size: 0.9rem;">جامعة عين شمس، مصر (التقدير: جيد)</p>
+                <p class="en" style="color: var(--light-text); font-size: 0.9rem;">Ain Shams University, Egypt (Grade: Good)</p>
+            </div>
+            
+            <div class="edu-card">
+                <i class="fas fa-language"></i>
+                <h3 class="ar">اللغات</h3>
+                <h3 class="en">Languages</h3>
+                <p class="ar">العربية (اللغة الأم)</p>
+                <p class="en">Arabic (Native)</p>
+                <p class="ar">الإنجليزية (متقدم)</p>
+                <p class="en">English (Proficient)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- أزرار التواصل العائمة -->
+    <div class="floating-social">
+        <a href="https://www.facebook.com/share/1DGWaWSaxW/" target="_blank" class="float-btn facebook" data-tooltip="Facebook">
+            <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://wa.me/201015900393" target="_blank" class="float-btn whatsapp" data-tooltip="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://linkedin.com/in/asemsaqr" target="_blank" class="float-btn linkedin" data-tooltip="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://t.me/201015900393" target="_blank" class="float-btn telegram" data-tooltip="Telegram">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+        <a href="mailto:asemsaqr1999@gmail.com" class="float-btn email" data-tooltip="Email">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p class="ar">&copy; 2024 عاصم سعيد صقر. جميع الحقوق محفوظة.</p>
+        <p class="en">&copy; 2024 Asem Said Saqr. All rights reserved.</p>
+    </footer>
+
+    <!-- سكربت التحكم -->
+    <script>
+        // الوضع الليلي والنهاري
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const themeIcon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            if (html.getAttribute('data-theme') === 'light') {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // تغيير اللغة
+        const langToggle = document.getElementById('langToggle');
+
+        langToggle.addEventListener('click', () => {
+            if (html.getAttribute('lang') === 'ar') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+            }
+        });
+    </script>
+</body>
+</html>
